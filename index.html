@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benteng - Brankas Digital untuk Dokumen &amp; Foto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ikon SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 7.5-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.5v.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0l-4.5-4.5M12 16l4.5-4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.2A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.9M6.5 7.6A17 17 0 0 0 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+  <svg class="ico"><use href="#i-menu"/></svg>
+</button>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="ico"><use href="#i-shield"/></svg></div>
+      <div>
+        <div class="brand-name">BENTENG</div>
+        <div class="brand-sub">Brankas Digital</div>
+      </div>
+    </div>
+
+    <div class="nav-title">Menu Utama</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="dashboard"><svg class="ico"><use href="#i-home"/></svg>Dashboard</button>
+      <button class="nav-btn" data-view="encrypt"><svg class="ico"><use href="#i-lock"/></svg>Enkripsi Berkas</button>
+      <button class="nav-btn" data-view="decrypt"><svg class="ico"><use href="#i-unlock"/></svg>Dekripsi Berkas</button>
+      <button class="nav-btn" data-view="history"><svg class="ico"><use href="#i-clock"/></svg>Riwayat Aktivitas</button>
+      <button class="nav-btn" data-view="about"><svg class="ico"><use href="#i-info"/></svg>Tentang Aplikasi</button>
+    </nav>
+
+    <div class="nav-title">Metode Keamanan</div>
+    <ul class="method">
+      <li><span>Enkripsi</span><b>AES-256-GCM</b></li>
+      <li><span>Turunan kunci</span><b>PBKDF2-SHA256</b></li>
+      <li><span>Iterasi</span><b>310.000x</b></li>
+      <li><span>Pemrosesan</span><b>Lokal di browser</b></li>
+    </ul>
+  </aside>
+
+  <!-- KONTEN -->
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="hero">
+        <div class="hero-icon"><svg class="ico"><use href="#i-shield"/></svg></div>
+        <div>
+          <h1>BENTENG</h1>
+          <p class="hero-tag">Brankas Digital untuk Dokumen &amp; Foto</p>
+          <p>Lindungi dokumen, foto, dan berkas penting Anda dengan enkripsi AES-256-GCM. Semua proses berjalan di perangkat Anda sendiri, tidak ada berkas yang dikirim ke server mana pun.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Ringkasan Aktivitas</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-ico"><svg class="ico"><use href="#i-file"/></svg></div>
+          <div class="stat-label">Total aktivitas</div>
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-note">Aktivitas sejauh ini</div>
+        </div>
+        <div class="stat">
+          <div class="stat-ico"><svg class="ico"><use href="#i-lock"/></svg></div>
+          <div class="stat-label">Enkripsi berhasil</div>
+          <div class="stat-num" id="statEnc">0</div>
+          <div class="stat-note">Berkas diamankan</div>
+        </div>
+        <div class="stat">
+          <div class="stat-ico"><svg class="ico"><use href="#i-unlock"/></svg></div>
+          <div class="stat-label">Dekripsi berhasil</div>
+          <div class="stat-num" id="statDec">0</div>
+          <div class="stat-note">Berkas dipulihkan</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Cara Menggunakan</h2>
+      <div class="steps">
+        <div class="step"><span>1</span><div><b>Pilih berkas</b><p>Dokumen (PDF, Word, Excel) atau foto (JPG, PNG, dll).</p></div></div>
+        <div class="step"><span>2</span><div><b>Buat password</b><p>Gunakan password kuat dan simpan dengan aman.</p></div></div>
+        <div class="step"><span>3</span><div><b>Unduh hasilnya</b><p>Berkas terenkripsi berekstensi <code>.enc</code> siap disimpan atau dikirim.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ENKRIPSI -->
+    <section class="view" id="view-encrypt">
+      <h1 class="page-title"><svg class="ico"><use href="#i-lock"/></svg>Enkripsi Berkas</h1>
+      <p class="page-sub">Amankan dokumen atau foto dengan password. Nama berkas asli ikut dienkripsi.</p>
+
+      <div class="card">
+        <label class="field-label">Pilih berkas yang akan dienkripsi</label>
+        <div class="dropzone" id="dropEnc" tabindex="0">
+          <input type="file" id="fileEnc" hidden>
+          <svg class="ico big"><use href="#i-upload"/></svg>
+          <p><b>Klik untuk memilih</b> atau seret berkas ke sini</p>
+          <small>Dokumen, foto, atau berkas apa pun (maks. 200 MB)</small>
+        </div>
+        <div class="alert ok hidden" id="infoEnc"></div>
+        <div class="file-meta hidden" id="metaEnc"></div>
+        <div class="thumb hidden" id="thumbEnc"></div>
+
+        <label class="field-label" for="pwEnc">Masukkan password enkripsi</label>
+        <div class="pw">
+          <input type="password" id="pwEnc" autocomplete="new-password" placeholder="Minimal 8 karakter">
+          <button type="button" class="eye" data-target="pwEnc" aria-label="Tampilkan password"><svg class="ico"><use href="#i-eye"/></svg></button>
+        </div>
+        <div class="meter"><div class="meter-bar" id="meterBar"></div></div>
+        <div class="meter-text" id="meterText">Kekuatan password: -</div>
+
+        <label class="field-label" for="pwEnc2">Konfirmasi password</label>
+        <div class="pw">
+          <input type="password" id="pwEnc2" autocomplete="new-password" placeholder="Ulangi password">
+          <button type="button" class="eye" data-target="pwEnc2" aria-label="Tampilkan password"><svg class="ico"><use href="#i-eye"/></svg></button>
+        </div>
+
+        <div class="alert warn">Simpan password dengan aman. Password yang hilang tidak dapat dipulihkan.</div>
+        <div class="alert err hidden" id="errEnc"></div>
+
+        <button class="btn" id="btnEnc"><svg class="ico"><use href="#i-lock"/></svg>Enkripsi Sekarang</button>
+        <div class="progress hidden" id="progEnc"><div></div></div>
+
+        <div class="result hidden" id="resEnc">
+          <div class="alert ok" id="resEncMsg"></div>
+          <a class="btn" id="dlEnc" href="#"><svg class="ico"><use href="#i-download"/></svg>Unduh Berkas .enc</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEKRIPSI -->
+    <section class="view" id="view-decrypt">
+      <h1 class="page-title"><svg class="ico"><use href="#i-unlock"/></svg>Dekripsi Berkas</h1>
+      <p class="page-sub">Kembalikan berkas terenkripsi menggunakan password yang sesuai.</p>
+
+      <div class="card">
+        <label class="field-label">Unggah berkas terenkripsi (.enc)</label>
+        <div class="dropzone" id="dropDec" tabindex="0">
+          <input type="file" id="fileDec" accept=".enc" hidden>
+          <svg class="ico big"><use href="#i-upload"/></svg>
+          <p><b>Klik untuk memilih</b> atau seret berkas .enc ke sini</p>
+          <small>Hanya berkas yang dibuat oleh Benteng</small>
+        </div>
+        <div class="alert ok hidden" id="infoDec"></div>
+
+        <label class="field-label" for="pwDec">Masukkan password dekripsi</label>
+        <div class="pw">
+          <input type="password" id="pwDec" autocomplete="current-password" placeholder="Password yang dipakai saat enkripsi">
+          <button type="button" class="eye" data-target="pwDec" aria-label="Tampilkan password"><svg class="ico"><use href="#i-eye"/></svg></button>
+        </div>
+        <div class="alert err hidden" id="errDec"></div>
+
+        <button class="btn" id="btnDec"><svg class="ico"><use href="#i-unlock"/></svg>Dekripsi Sekarang</button>
+        <div class="progress hidden" id="progDec"><div></div></div>
+
+        <div class="result hidden" id="resDec">
+          <div class="alert ok" id="resDecMsg"></div>
+          <div class="preview hidden" id="prevDec"></div>
+          <a class="btn" id="dlDec" href="#"><svg class="ico"><use href="#i-download"/></svg>Unduh Berkas Asli</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section class="view" id="view-history">
+      <h1 class="page-title"><svg class="ico"><use href="#i-clock"/></svg>Riwayat Aktivitas</h1>
+      <p class="page-sub">Catatan aktivitas tersimpan di browser ini saja. Password tidak pernah disimpan.</p>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Waktu</th><th>Aksi</th><th>Berkas</th><th>Ukuran</th><th>Status</th></tr></thead>
+            <tbody id="histBody"></tbody>
+          </table>
+        </div>
+        <div class="empty hidden" id="histEmpty">Belum ada aktivitas.</div>
+        <button class="btn ghost" id="btnClear"><svg class="ico"><use href="#i-trash"/></svg>Hapus Riwayat</button>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="view" id="view-about">
+      <h1 class="page-title"><svg class="ico"><use href="#i-info"/></svg>Tentang Aplikasi</h1>
+      <p class="page-sub">Kenali cara Benteng menjaga berkas Anda tetap tertutup rapat.</p>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <span class="about-badge">01</span>
+          <h3>Tanpa server</h3>
+          <p>Berkas tidak pernah meninggalkan perangkat. Semua dihitung oleh browser Anda sendiri.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-badge">02</span>
+          <h3>Kunci berlapis</h3>
+          <p>Password diperkuat ratusan ribu putaran hitung sebelum menjadi kunci pengunci berkas.</p>
+        </article>
+        <article class="about-card">
+          <span class="about-badge">03</span>
+          <h3>Anti-modifikasi</h3>
+          <p>Jika isi berkas .enc diubah satu byte saja, proses buka akan ditolak.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title">Alur di Balik Layar</h2>
+      <ol class="timeline">
+        <li><b>Password diolah</b><span>PBKDF2 mencampur password dengan salt acak menjadi kunci 256-bit.</span></li>
+        <li><b>Berkas dibungkus</b><span>Nama, tipe, dan isi berkas digabung menjadi satu paket data.</span></li>
+        <li><b>Paket dikunci</b><span>AES-GCM mengacak paket memakai kunci dan nilai IV sekali pakai.</span></li>
+        <li><b>Hasil disimpan</b><span>Penanda, salt, IV, dan data acak dirangkai menjadi berkas .enc.</span></li>
+      </ol>
+
+      <h2 class="section-title">Spesifikasi Teknis</h2>
+      <div class="card spec">
+        <dl>
+          <div><dt>Algoritma</dt><dd>AES-256-GCM</dd></div>
+          <div><dt>Turunan kunci</dt><dd>PBKDF2, SHA-256, 310.000 putaran</dd></div>
+          <div><dt>Salt / IV</dt><dd>16 byte / 12 byte, acak tiap enkripsi</dd></div>
+          <div><dt>Penanda berkas</dt><dd><code>BENTENG1</code></dd></div>
+          <div><dt>Batas ukuran</dt><dd>200 MB per berkas</dd></div>
+          <div><dt>Teknologi</dt><dd>HTML, CSS, JavaScript murni</dd></div>
+        </dl>
+      </div>
+
+      <h2 class="section-title">Pertanyaan Umum</h2>
+      <div class="faq">
+        <details>
+          <summary>Lupa password, apakah bisa dipulihkan?</summary>
+          <p>Tidak. Benteng tidak menyimpan password dan tidak punya jalur cadangan. Catat password di tempat yang aman.</p>
+        </details>
+        <details>
+          <summary>Apakah foto dan dokumen dikirim ke internet?</summary>
+          <p>Tidak. Tidak ada proses unggah. Anda bahkan bisa memakainya tanpa koneksi internet.</p>
+        </details>
+        <details>
+          <summary>Apa isi riwayat aktivitas?</summary>
+          <p>Hanya waktu, jenis aksi, nama berkas, ukuran, dan status. Datanya tersimpan di browser ini dan bisa dihapus kapan saja.</p>
+        </details>
+        <details>
+          <summary>Bisakah berkas .enc dibuka aplikasi lain?</summary>
+          <p>Tidak. Formatnya khusus milik Benteng, jadi dekripsi dilakukan lewat halaman Dekripsi Berkas.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
